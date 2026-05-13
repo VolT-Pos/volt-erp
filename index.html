@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VolT ERP — نظام إدارة المبيعات والمخازن</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230057FF'/><text y='.9em' font-size='70' x='12'>⚡</text></svg>" />
+</head>
+<body>
+
+<!-- =================== LOGIN PAGE =================== -->
+<div id="login-page" class="login-page">
+  <div class="login-bg"></div>
+  <div class="login-grid-bg"></div>
+  <div class="login-card">
+    <div style="text-align:center;margin-bottom:36px">
+      <div style="width:60px;height:60px;background:var(--accent);border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:#fff;margin:0 auto 16px;box-shadow:0 0 32px var(--accent-glow)">V</div>
+      <h1 style="font-family:'Space Mono',monospace;font-size:28px;letter-spacing:2px;color:var(--text-primary)">VolT ERP</h1>
+      <p style="color:var(--text-muted);font-size:14px;margin-top:6px">نظام إدارة المبيعات والمخازن</p>
+    </div>
+    <div class="form-group">
+      <label class="form-label">اسم المستخدم</label>
+      <input id="login-user" class="form-control" type="text" placeholder="admin" value="admin" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">كلمة المرور</label>
+      <input id="login-pass" class="form-control" type="password" placeholder="••••••••" value="123456" />
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px">
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);cursor:pointer">
+        <input type="checkbox" checked style="accent-color:var(--accent)"> تذكرني
+      </label>
+      <a href="#" style="font-size:13px;color:var(--accent-bright);text-decoration:none">نسيت كلمة المرور؟</a>
+    </div>
+    <button class="btn btn-primary w-full" style="justify-content:center;padding:12px" onclick="login()">تسجيل الدخول ←</button>
+    <div style="text-align:center;margin-top:20px;font-size:12px;color:var(--text-muted)">
+      للتجربة: admin / 123456
+    </div>
+  </div>
+</div>
+
+<!-- =================== MAIN APP =================== -->
+<div id="app" class="app-shell" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">V⚡</div>
+      <div class="logo-text">
+        <strong>VolT</strong>
+        <span>نظام ERP متكامل</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">الرئيسية</div>
+      <button class="nav-item" data-page="dashboard" onclick="navigate('dashboard')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        لوحة التحكم
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">المبيعات</div>
+      <button class="nav-item" data-page="pos" onclick="navigate('pos')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        نقطة البيع POS
+      </button>
+      <button class="nav-item" data-page="sales" onclick="navigate('sales')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        الفواتير
+        <span class="nav-badge">6</span>
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">المخزون</div>
+      <button class="nav-item" data-page="products" onclick="navigate('products')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        المنتجات
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">الإدارة</div>
+      <button class="nav-item" data-page="customers" onclick="navigate('customers')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        العملاء
+      </button>
+      <button class="nav-item" data-page="expenses" onclick="navigate('expenses')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        المصروفات
+      </button>
+      <button class="nav-item" data-page="employees" onclick="navigate('employees')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        الموظفين
+      </button>
+      <button class="nav-item" data-page="reports" onclick="navigate('reports')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        التقارير
+      </button>
+    </div>
+
+    <div style="padding:20px;margin-top:auto;border-top:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="avatar" style="width:36px;height:36px;font-size:13px">A</div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary)">Admin</div>
+          <div style="font-size:11px;color:var(--text-muted)">مدير النظام</div>
+        </div>
+        <button onclick="document.getElementById('app').style.display='none';document.getElementById('login-page').style.display='flex'" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:12px">خروج</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-title">
+      <span id="page-title">لوحة التحكم</span>
+      <div class="header-subtitle" id="page-subtitle">مرحباً، هذا ملخص اليوم</div>
+    </div>
+    <div class="header-actions">
+      <input class="form-control" id="global-search" style="width:220px;padding:8px 14px;font-size:13px" placeholder="بحث سريع..." oninput="handleGlobalSearch(this.value)" />
+      <button class="btn btn-ghost btn-icon" onclick="showToast('🔔 لا توجد إشعارات جديدة')" style="position:relative">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-dot"></span>
+      </button>
+      <div class="avatar">A</div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ===== DASHBOARD ===== -->
+    <div id="page-dashboard" class="page active">
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-label">
+            <div class="stat-icon blue">💰</div>
+            مبيعات اليوم
+          </div>
+          <div class="stat-value" id="stat-sales">—</div>
+          <div class="stat-change up">▲ +12.4% عن أمس</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">
+            <div class="stat-icon green">🧾</div>
+            عدد الفواتير
+          </div>
+          <div class="stat-value" id="stat-invoices">—</div>
+          <div class="stat-change up">▲ +3 فواتير</div>
+        </div>
+        <div class="stat-card warning">
+          <div class="stat-label">
+            <div class="stat-icon warning">📈</div>
+            صافي الربح
+          </div>
+          <div class="stat-value" id="stat-profit">—</div>
+          <div class="stat-change up">▲ +8.1%</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-label">
+            <div class="stat-icon purple">⚠️</div>
+            مخزون منخفض
+          </div>
+          <div class="stat-value" id="stat-lowstock">—</div>
+          <div class="stat-change down">▼ يحتاج تجديد</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📊 مبيعات الأشهر الـ 12</div>
+              <div class="card-subtitle">بالألف جنيه</div>
+            </div>
+            <button class="btn btn-ghost" style="font-size:12px" onclick="showToast('📥 تصدير Excel')">تصدير</button>
+          </div>
+          <div class="chart-area" id="dashboard-chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚠️ تنبيهات المخزون</div>
+            <span class="badge badge-danger" id="alerts-count">3</span>
+          </div>
+          <div id="stock-alerts"></div>
+        </div>
+      </div>
+
+      <div class="card mt-24">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🧾 آخر الفواتير</div>
+            <div class="card-subtitle">المعاملات الأخيرة</div>
+          </div>
+          <button class="btn btn-primary" onclick="navigate('pos')">+ فاتورة جديدة</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم الفاتورة</th>
+                <th>العميل</th>
+                <th>الإجمالي</th>
+                <th>طريقة الدفع</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="recent-sales-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== POS ===== -->
+    <div id="page-pos" class="page">
+      <div style="margin-bottom:16px;display:flex;gap:12px;align-items:center">
+        <input class="form-control" style="flex:1;max-width:400px" placeholder="🔍 بحث بالاسم أو الباركود..." oninput="posSearch=this.value;renderPOSProducts()" />
+        <select class="form-control" style="width:180px" onchange="posSearch=this.value;renderPOSProducts()">
+          <option value="">كل الأصناف</option>
+          <option>إلكترونيات</option>
+          <option>صوتيات</option>
+          <option>إكسسوار</option>
+          <option>تخزين</option>
+          <option>شبكات</option>
+          <option>مكتب</option>
+        </select>
+      </div>
+      <div class="pos-layout">
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;overflow:hidden;display:flex;flex-direction:column">
+          <div style="margin-bottom:12px;font-size:13px;color:var(--text-muted)">اضغط على المنتج لإضافته للفاتورة</div>
+          <div class="products-grid" id="pos-products"></div>
+        </div>
+        <div class="cart-panel">
+          <div class="cart-header">
+            🛒 الفاتورة الحالية
+            <span class="badge badge-blue" id="cart-count" style="margin-right:8px">0</span>
+          </div>
+          <div class="cart-items" id="cart-items">
+            <div style="text-align:center;padding:40px 20px;color:var(--text-muted)">
+              <div style="font-size:36px;margin-bottom:12px">🛒</div>
+              <div>السلة فارغة</div>
+            </div>
+          </div>
+          <div class="cart-footer">
+            <div class="cart-total-row"><span>المجموع:</span><span id="cart-subtotal">0 ج.م</span></div>
+            <div class="cart-total-row"><span>ضريبة (14%):</span><span id="cart-tax">0 ج.م</span></div>
+            <div class="cart-total-final">
+              <span>الإجمالي:</span>
+              <span class="amount" id="cart-total">0 ج.م</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+              <button class="btn btn-ghost" style="font-size:12px;justify-content:center" onclick="completeSale('كاش')">💵 كاش</button>
+              <button class="btn btn-ghost" style="font-size:12px;justify-content:center" onclick="completeSale('فيزا')">💳 فيزا</button>
+              <button class="btn btn-ghost" style="font-size:12px;justify-content:center" onclick="completeSale('آجل')">📋 آجل</button>
+              <button class="btn btn-ghost" style="font-size:12px;justify-content:center" onclick="completeSale('تحويل')">🏦 تحويل</button>
+            </div>
+            <button class="btn btn-primary w-full" style="justify-content:center" onclick="completeSale('كاش')">✅ إتمام البيع</button>
+            <button class="btn btn-ghost w-full mt-8" style="justify-content:center;font-size:13px" onclick="cart=[];renderCart();showToast('🗑️ تم إفراغ السلة')">🗑️ إفراغ السلة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PRODUCTS ===== -->
+    <div id="page-products" class="page">
+      <div style="display:flex;gap:12px;margin-bottom:20px;align-items:center">
+        <input class="form-control" style="flex:1;max-width:320px" placeholder="🔍 بحث..." oninput="productSearch=this.value;renderProducts()" />
+        <select class="form-control" id="product-cat-filter" style="width:180px" onchange="productCategory=this.value;renderProducts()">
+          <option value="">كل الأصناف</option>
+        </select>
+        <span class="text-muted text-sm" id="product-count"></span>
+        <button class="btn btn-primary" onclick="showAddProduct()">+ إضافة منتج</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المنتج</th>
+                <th>القسم</th>
+                <th>سعر الشراء</th>
+                <th>سعر البيع</th>
+                <th>الكمية</th>
+                <th>الوحدة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SALES ===== -->
+    <div id="page-sales" class="page">
+      <div style="display:flex;gap:12px;margin-bottom:20px;align-items:center">
+        <input class="form-control" style="flex:1;max-width:320px" placeholder="🔍 بحث برقم الفاتورة أو العميل..." />
+        <select class="form-control" style="width:160px">
+          <option>كل الحالات</option>
+          <option>مكتمل</option>
+          <option>مرتجع</option>
+        </select>
+        <span class="text-success font-bold text-sm" id="sales-total"></span>
+        <button class="btn btn-primary" onclick="navigate('pos')">+ فاتورة جديدة</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم الفاتورة</th>
+                <th>العميل</th>
+                <th>التاريخ</th>
+                <th>الإجمالي</th>
+                <th>الأصناف</th>
+                <th>طريقة الدفع</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="sales-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CUSTOMERS ===== -->
+    <div id="page-customers" class="page">
+      <div style="display:flex;gap:12px;margin-bottom:20px;align-items:center">
+        <input class="form-control" style="flex:1;max-width:320px" placeholder="🔍 بحث بالاسم أو الهاتف..." />
+        <button class="btn btn-primary" onclick="showToast('➕ إضافة عميل جديد')">+ إضافة عميل</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>العميل</th>
+                <th>العنوان</th>
+                <th>الرصيد</th>
+                <th>نقاط الولاء</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="customers-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== EXPENSES ===== -->
+    <div id="page-expenses" class="page">
+      <div style="display:flex;gap:12px;margin-bottom:20px;align-items:center">
+        <input class="form-control" style="flex:1;max-width:320px" placeholder="🔍 بحث..." />
+        <span class="text-danger font-bold text-sm" id="expenses-total"></span>
+        <button class="btn btn-primary" onclick="showToast('➕ إضافة مصروف')">+ إضافة مصروف</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>البيان</th>
+                <th>التصنيف</th>
+                <th>المبلغ</th>
+                <th>التاريخ</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="expenses-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== EMPLOYEES ===== -->
+    <div id="page-employees" class="page">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <div class="text-muted text-sm">إجمالي الموظفين: <strong style="color:var(--text-primary)">4 موظفين</strong></div>
+        <button class="btn btn-primary" onclick="showToast('➕ إضافة موظف جديد')">+ إضافة موظف</button>
+      </div>
+      <div class="grid-2" id="employees-grid"></div>
+    </div>
+
+    <!-- ===== REPORTS ===== -->
+    <div id="page-reports" class="page">
+      <div class="stats-grid mb-24">
+        <div class="stat-card blue">
+          <div class="stat-label"><div class="stat-icon blue">💰</div> إجمالي المبيعات</div>
+          <div class="stat-value" id="rep-total-sales">—</div>
+        </div>
+        <div class="stat-card warning">
+          <div class="stat-label"><div class="stat-icon warning">💸</div> المصروفات</div>
+          <div class="stat-value" id="rep-expenses">—</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label"><div class="stat-icon green">📈</div> صافي الربح</div>
+          <div class="stat-value" id="rep-profit">—</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-label"><div class="stat-icon purple">🧾</div> إجمالي الفواتير</div>
+          <div class="stat-value" id="rep-invoices">—</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📦 أفضل المنتجات مبيعاً</div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span class="text-sm" style="color:var(--text-primary)">لاب توب Dell</span>
+              <span class="font-mono text-sm text-accent">24 قطعة</span>
+            </div>
+            <div class="progress-bar mb-16"><div class="progress-fill" style="width:85%;background:var(--accent)"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span class="text-sm" style="color:var(--text-primary)">ماوس لاسلكي</span>
+              <span class="font-mono text-sm text-accent">87 قطعة</span>
+            </div>
+            <div class="progress-bar mb-16"><div class="progress-fill" style="width:100%;background:var(--success)"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span class="text-sm" style="color:var(--text-primary)">فلاشة 64GB</span>
+              <span class="font-mono text-sm text-accent">120 قطعة</span>
+            </div>
+            <div class="progress-bar mb-16"><div class="progress-fill" style="width:95%;background:var(--warning)"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span class="text-sm" style="color:var(--text-primary)">كيبورد ميكانيكي</span>
+              <span class="font-mono text-sm text-accent">42 قطعة</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:45%;background:var(--purple)"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💰 توزيع المصروفات</div>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut">
+              <svg width="120" height="120" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="45" fill="none" stroke="var(--bg-primary)" stroke-width="18"/>
+                <circle cx="60" cy="60" r="45" fill="none" stroke="var(--accent)" stroke-width="18" stroke-dasharray="75 208" stroke-linecap="round"/>
+                <circle cx="60" cy="60" r="45" fill="none" stroke="var(--success)" stroke-width="18" stroke-dasharray="26 208" stroke-dashoffset="-75" stroke-linecap="round"/>
+                <circle cx="60" cy="60" r="45" fill="none" stroke="var(--warning)" stroke-width="18" stroke-dasharray="85 208" stroke-dashoffset="-101" stroke-linecap="round"/>
+                <circle cx="60" cy="60" r="45" fill="none" stroke="var(--purple)" stroke-width="18" stroke-dasharray="22 208" stroke-dashoffset="-186" stroke-linecap="round"/>
+              </svg>
+              <div class="donut-label">
+                <div class="font-mono" style="font-size:14px;font-weight:700">100%</div>
+              </div>
+            </div>
+            <div style="flex:1">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>رواتب (75%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--success)"></div>إيجار (13%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--warning)"></div>مرافق (2%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div>صيانة (10%)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-24" style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="showToast('📊 تصدير تقرير المبيعات PDF')">📊 تقرير المبيعات PDF</button>
+        <button class="btn btn-ghost" onclick="showToast('📈 تصدير تقرير الأرباح Excel')">📈 تقرير الأرباح Excel</button>
+        <button class="btn btn-ghost" onclick="showToast('📦 تصدير تقرير المخزون')">📦 تقرير المخزون</button>
+        <button class="btn btn-ghost" onclick="showToast('👥 تصدير تقرير العملاء')">👥 تقرير العملاء</button>
+      </div>
+    </div>
+
+  </main><!-- end main-content -->
+</div><!-- end app -->
+
+<script src="js/app.js"></script>
+<script>
+// Update header title on navigation
+const pageTitles = {
+  dashboard: ['لوحة التحكم', 'مرحباً، هذا ملخص اليوم'],
+  pos: ['نقطة البيع POS', 'كاشير - بيع مباشر'],
+  products: ['المنتجات', 'إدارة المخزون'],
+  sales: ['الفواتير', 'سجل المبيعات'],
+  customers: ['العملاء', 'إدارة قاعدة العملاء'],
+  expenses: ['المصروفات', 'الإيرادات والمصروفات'],
+  employees: ['الموظفين', 'إدارة الموارد البشرية'],
+  reports: ['التقارير', 'الإحصائيات والتحليلات'],
+};
+
+const origNavigate = navigate;
+window.navigate = function(pageId) {
+  origNavigate(pageId);
+  const t = pageTitles[pageId];
+  if (t) {
+    document.getElementById('page-title').textContent = t[0];
+    document.getElementById('page-subtitle').textContent = t[1];
+  }
+};
+
+function handleGlobalSearch(val) {
+  if (!val) return;
+  productSearch = val;
+  posSearch = val;
+}
+
+// Enter on login
+document.getElementById('login-pass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') login();
+});
+</script>
+</body>
+</html>
